@@ -1,0 +1,16 @@
+﻿Deney,Değer,RMSE (seed=30),RMSE ortanca,RMSE en düşük,RMSE en yüksek,Birinci olduğu seed sayısı
+1 Aktivasyon,sigmoid,0.01821,0.02101,0.01677,0.02635,0
+1 Aktivasyon,tanh,0.01372,0.0122,0.01027,0.01443,3
+1 Aktivasyon,relu,0.01754,0.01642,0.01294,0.07233,0
+1 Aktivasyon,leaky_relu,0.01768,0.01612,0.00894,0.07233,0
+1 Aktivasyon,elu,0.03057,0.03013,0.02627,0.0412,0
+1 Aktivasyon,prelu,0.00819,0.01005,0.00451,0.01324,7
+1 Aktivasyon,silu,0.08639,0.08626,0.02254,0.08718,0
+2 Öğrenme oranı,0.001,0.06832,0.06748,0.06279,0.07372,1
+2 Öğrenme oranı,0.01,0.01754,0.01642,0.01294,0.07233,1
+2 Öğrenme oranı,0.1,0.00932,0.01161,0.00698,0.07233,8
+3 Optimizer,sgd,0.05741,0.06374,0.05236,0.0774,0
+3 Optimizer,adam,0.01754,0.01642,0.01294,0.07233,9
+3 Optimizer,rmsprop,0.04331,0.04455,0.03911,0.05181,1
+4 Başlangıç dağılımı,normal,0.01754,0.01642,0.01294,0.07233,7
+4 Başlangıç dağılımı,uniform,0.07234,0.07233,0.01295,0.07234,3

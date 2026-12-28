@@ -30,6 +30,33 @@ Test verisi üzerinde, seed = 30. Veride diyabetli oranı %8,5.
 ![Karmaşıklık matrisleri](sonuclar/karmasiklik_matrisleri.png)
 ![Temel modelin eğitimi](sonuclar/temel_model_egitimi.png)
 
+## Sonuçlar neden böyle?
+
+**Neredeyse bütün modeller neden F1 ≈ 0.80'de kalıyor?** Sınır modelde değil, veridedir. Veride diyabeti olmayan hiç kimsenin HbA1c değeri 6.6'yı, kan şekeri 200'ü geçmez. Yalnızca "HbA1c > 6.6 **veya** şeker > 200 ise diyabet" kuralı bile hastaların %66.9'unu **hiç hata yapmadan** bulur (precision = 1.00, F1 ≈ 0.80). Modeller büyük ölçüde bu kuralı öğrenmiştir. Kalan üçte bir hastanın değerleri sağlıklılarla iç içedir; model onlarda 0.5 olasılığa ulaşamaz.
+
+**Accuracy %97, bu çok iyi değil mi?** Yanıltıcıdır. Verinin %91.5'i sağlıklıdır; herkese "sağlıklı" diyen model de %91.5 alır. Bu yüzden Recall, F1 ve AUC'ye bakılır. Temel model 1700 hastanın 571'ini kaçırmıştır.
+
+**Hangi hata daha önemli?** Hastaya "sağlıklı" demek (FN), sağlıklıya ek test istemekten (FP) daha tehlikelidir. Recall'u artırmak için karar eşiği 0.5'in altına çekilebilir veya hasta sınıfına daha büyük ağırlık (`class_weight`) verilebilir; karşılığında precision düşer.
+
+### 1. `drop_first=False` neden sonucu değiştirmedi?
+Silinen sütun zaten diğerlerinden hesaplanabilir, yani yeni bilgi eklenmez. Bu fazlalık doğrusal regresyonda katsayıları belirsizleştirir, sinir ağında ise sorun çıkarmaz.
+
+### 2. 5-Fold neden daha yüksek sonuç vermedi?
+Amacı sonucu yükseltmek değil, **güvenilir ölçmektir**. Katların F1 değeri 0.779 ile 0.810 arasındadır. Yani modeller arasında 0.01'den küçük farklar şansla açıklanabilir: temel model, 1, 4b ve 5 numaralı deneyler arasında "şu daha iyi" denemez.
+
+### 3. Ölçekleme kalkınca neden çöktü?
+Kan şekeri 80–300, hipertansiyon 0–1 aralığındadır. Ölçekleme olmayınca büyük sayılar gradyana hâkim olur ve eğitim zorlaşır. Model yalnızca en belirgin hastalara "var" demiş, Recall 0.66'dan 0.33'e düşmüştür.
+
+**Precision 1.00 olduğuna göre bu model daha mı iyi?** Hayır. Hiç yanlış alarm vermemesinin nedeni çok az kişiye "hasta" demesidir; 1700 hastanın 1147'sini kaçırır.
+
+**AUC neden hâlâ 0.96?** AUC eşikten bağımsızdır, hastaları sağlıklılardan daha yüksek puanlayıp puanlamadığına bakar. Sıralama iyidir, fakat olasılıklar 0.5'in altında kalmıştır.
+
+### 4. Softmax tek nöronda neden bozuldu, iki nöronda neden düzeldi?
+Softmax çıkışları toplamı 1 olacak şekilde paylaştırır. Tek nöronda `e^z / e^z = 1` olur: model herkese %100 hasta der. Accuracy bu yüzden tam olarak hasta oranına (0.085), AUC yazı-turaya (0.50) eşittir. Çıkış sabit olduğundan gradyan da 0'dır, model hiç öğrenemez. İki nöronlu softmax ise matematiksel olarak sigmoid ile aynı işi yapar; sonuç da aynıdır.
+
+### 5. MSE neden kötü sonuç vermedi?
+Sigmoid + MSE'de model çok emin ama yanlışken gradyan küçülür, bu yüzden sınıflandırmada BCE tercih edilir. Burada veri bol ve Adam adımı kendisi ölçeklediği için bu zayıflık sonuca yansımamıştır (F1 0.7945 ve 0.7956). BCE yine de doğru varsayılan seçimdir.
+
 ## Çalıştırma
 
 ```

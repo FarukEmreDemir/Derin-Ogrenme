@@ -1,0 +1,29 @@
+﻿Deney,Değer,R2 (seed=30),R2 ortanca,R2 en düşük,R2 en yüksek,R2>0.95 olan seed (10 üzerinden)
+1 Aktivasyon,Lineer,0.9848,0.9848,0.9848,0.9848,10
+1 Aktivasyon,Sigmoid,0.9991,0.9992,0.9991,0.9994,10
+1 Aktivasyon,Hiperbolik Tanjant,0.9995,0.9996,0.9995,0.9997,10
+1 Aktivasyon,ReLU,0.9929,0.9957,0.9867,0.9984,10
+1 Aktivasyon,LeakyReLU,0.9929,0.9949,0.9864,0.9969,10
+1 Aktivasyon,ELU,0.9901,0.9932,0.984,0.9939,10
+1 Aktivasyon,SiLU,0.976,0.9886,0.9626,0.9891,10
+2 Öğrenme oranı,0.1,0.9929,0.9957,0.9867,0.9984,10
+2 Öğrenme oranı,0.01,0.4019,0.7263,0.2341,0.8541,0
+2 Öğrenme oranı,0.001,-0.662,-0.6571,-0.6657,-0.641,0
+3 Optimizer,SGD,0.4019,0.7263,0.2341,0.8541,0
+3 Optimizer,RMSProp,0.9923,0.9861,0.9856,0.997,10
+3 Optimizer,Adam,0.9705,0.9803,0.9705,0.9814,10
+4 Başlangıç dağılımı,normal,0.9705,0.9803,0.9705,0.9814,10
+4 Başlangıç dağılımı,uniform,0.9807,0.981,0.9799,0.9816,10
+5 Katman sayısı (ReLU),1,0.9705,0.9803,0.9705,0.9814,10
+5 Katman sayısı (ReLU),2,-0.0,0.9824,-0.0,0.9913,8
+5 Katman sayısı (ReLU),5,-0.0,0.984,-0.0,0.9953,6
+5 Katman sayısı (ReLU),10,-0.0,-0.0,-0.0,0.9973,1
+5 Katman sayısı (ReLU),20,-0.0,-0.0,-0.0,-0.0,0
+6 Nöron sayısı,2,0.9705,0.9803,0.9705,0.9814,10
+6 Nöron sayısı,5,0.9951,0.9838,0.9809,0.9951,10
+6 Nöron sayısı,10,0.9969,0.9852,0.9847,0.9969,10
+6 Nöron sayısı,20,0.9857,0.9859,0.9857,0.9885,10
+6 Nöron sayısı,50,0.9863,0.9948,0.9863,0.9969,10
+"Ek: 2 katman, aktivasyon",ReLU,-0.0,0.9824,-0.0,0.9913,8
+"Ek: 2 katman, aktivasyon",LeakyReLU,0.9883,0.9883,0.983,0.9962,10
+"Ek: 2 katman, aktivasyon",Hiperbolik Tanjant,0.9995,0.9994,0.9994,0.9995,10

@@ -19,7 +19,7 @@ while True:
     epoch += 1
     toplam_hata = 0
     
-    # Batch size = Epoch size (tüm veri seti her turda toplu işlenir)
+    # Her epoch'ta 4 örnek sırayla işlenir; ağırlıklar her örnekten sonra güncellenir
     for x1, x2, hedef in veri_seti:
         # Net girdi denklemi: z = w1*x1 + w2*x2 + b
         net_girdi = (x1 * w1) + (x2 * w2) + b

@@ -1,0 +1,26 @@
+﻿Deney,Parametre,MSE,RMSE,R2,Süre (sn),En iyi
+Tablo_1_Aktivasyon,Lineer,0.007550,0.086891,0.984824,10.042,
+Tablo_1_Aktivasyon,Sigmoid,0.000431,0.020768,0.999133,9.767,
+Tablo_1_Aktivasyon,Hiperbolik Tanjant,0.000258,0.016076,0.999481,10.238,evet
+Tablo_1_Aktivasyon,ReLU,0.003528,0.059393,0.992909,10.041,
+Tablo_1_Aktivasyon,LeakyReLU,0.003547,0.059559,0.992870,10.138,
+Tablo_1_Aktivasyon,ELU,0.004942,0.070299,0.990066,10.167,
+Tablo_1_Aktivasyon,SiLU,0.011932,0.109232,0.976017,10.493,
+Tablo_2_Ogrenme_Orani,0.1,0.003528,0.059393,0.992909,10.383,evet
+Tablo_2_Ogrenme_Orani,0.01,0.297547,0.545479,0.401916,9.960,
+Tablo_2_Ogrenme_Orani,0.001,0.826830,0.909302,-0.661969,10.208,
+Tablo_3_Optimizasyon_Yontemi,SGD,0.297547,0.545479,0.401916,10.549,
+Tablo_3_Optimizasyon_Yontemi,RMSProp,0.003815,0.061768,0.992331,10.152,evet
+Tablo_3_Optimizasyon_Yontemi,ADAM,0.014697,0.121231,0.970458,10.007,
+Tablo_4_Baslangic_Dagilimi,normal,0.014697,0.121231,0.970458,11.305,
+Tablo_4_Baslangic_Dagilimi,uniform,0.009591,0.097932,0.980722,9.528,evet
+Tablo_5_Gizli_Katman_Sayisi,1,0.014697,0.121231,0.970458,9.309,evet
+Tablo_5_Gizli_Katman_Sayisi,2,0.497500,0.705337,-0.000001,11.313,
+Tablo_5_Gizli_Katman_Sayisi,5,0.497500,0.705337,-0.000001,11.920,
+Tablo_5_Gizli_Katman_Sayisi,10,0.497500,0.705337,-0.000001,11.714,
+Tablo_5_Gizli_Katman_Sayisi,20,0.497500,0.705337,-0.000001,14.608,
+Tablo_6_Neuron_Sayisi,2,0.014697,0.121231,0.970458,9.261,
+Tablo_6_Neuron_Sayisi,5,0.002456,0.049557,0.995064,9.806,
+Tablo_6_Neuron_Sayisi,10,0.001541,0.039255,0.996903,9.890,evet
+Tablo_6_Neuron_Sayisi,20,0.007100,0.084262,0.985729,9.519,
+Tablo_6_Neuron_Sayisi,50,0.006799,0.082455,0.986334,10.219,
