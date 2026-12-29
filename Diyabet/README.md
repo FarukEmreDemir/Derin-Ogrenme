@@ -26,9 +26,34 @@ Test verisi üzerinde, seed = 30. Veride diyabetli oranı %8,5.
 
 5-Fold CV satırında oranlar 5 katın ortalaması, TN/FP/FN/TP ise toplamıdır.
 
+**Tablo ne anlatıyor?** Temel model, 1, 2, 4b ve 5 neredeyse aynı sonucu verir (F1 ≈ 0.80). Belirgin bozulan iki deney vardır: ölçekleme kaldırılınca (3) hastaların çoğu kaçırılır, tek nöronlu softmax'ta (4a) herkese "hasta" denir.
+
+| Sütun | Anlamı |
+|---|---|
+| Accuracy | Tüm tahminlerin kaçı doğru |
+| Precision | "Hasta" denilenlerin kaçı gerçekten hasta |
+| Recall | Gerçek hastaların kaçı bulundu |
+| Specificity | Sağlıklıların kaçına "sağlıklı" denildi |
+| F1 | Precision ile Recall'un dengesi |
+| AUC | Hastaları sağlıklılardan ayırma gücü (0.5 = yazı-tura, 1 = kusursuz) |
+| TN / TP | Doğru bilinen sağlıklı / hasta sayısı |
+| FP / FN | Sağlıklıya "hasta" denilen / kaçırılan hasta sayısı |
+
+### Grafik 1: Metriklerin karşılaştırılması
+
 ![Metrikler](sonuclar/metrik_karsilastirma.png)
+
+Beş grup birbirinin aynısı gibidir, yani o değişiklikler sonucu etkilememiştir. **3 numarada** turuncu çubuk (Recall) yarıya iner: model hastaları kaçırmaktadır. **4a'da** yalnızca Recall 1'dir, diğerleri çöker: herkese "hasta" diyen model bütün hastaları bulur ama işe yaramaz.
+
+### Grafik 2: Karmaşıklık matrisleri
 ![Karmaşıklık matrisleri](sonuclar/karmasiklik_matrisleri.png)
+
+Satırlar gerçeği, sütunlar tahmini gösterir. Sol üst ve sağ alt doğru tahminlerdir. **En önemli kutu sol alttır: kaçırılan hastalar.** Temel modelde 571 kişidir (%33.6), ölçekleme kalkınca 1147'ye (%67.5) çıkar. 4a'da sol sütun tamamen boştur, çünkü model kimseye "yok" dememiştir. 5-Fold'un sayıları büyüktür, çünkü 20.000 değil 100.000 kişinin tamamı test edilmiştir.
+
+### Grafik 3: Temel modelin eğitimi
 ![Temel modelin eğitimi](sonuclar/temel_model_egitimi.png)
+
+Kayıp düşer, doğruluk artar ve son epoch'larda ikisi de yataylaşır. **Ezberleme yoktur:** olsaydı eğitim kaybı düşerken doğrulama kaybı yükselirdi. Doğrulamanın başta eğitimden iyi görünmesi normaldir; Dropout yalnızca eğitimde nöron kapatır, ayrıca eğitim değeri epoch boyunca alınan ortalamadır. 9. epoch'taki küçük oynama önemsizdir.
 
 ## Sonuçlar neden böyle?
 
