@@ -9,6 +9,20 @@ Kütüphane kullanmadan tek nöron eğitilir: `z = w1·x1 + w2·x2 + b`, `z ≥ 
 
 Epoch başına toplam hata: 3 → 3 → 3 → 2 → 2 → 2 → 1 → **0**
 
+**Tablo ne anlatıyor?** Başlangıç ağırlıkları yanlıştı, 4 örneğin 3'ü hatalıydı. Her hatada ağırlıklar 0.1'lik adımlarla düzeltildi ve 8. epoch'ta 4 örneğin hepsi doğru oldu.
+
+## Neden bu seçimler?
+
+| Seçim | Neden? |
+|---|---|
+| Basamak fonksiyonu | VE kapısının cevabı 0 veya 1'dir; basamak doğrudan bunu verir |
+| Tek nöron | Tek nöron tek bir doğru çizer, VE kapısını ayırmaya bu yeter |
+| Öğrenme oranı 0.1 | Küçük ve düzenli adımlar atar; ağırlıklar 0.1'er değişir |
+
+**Neden sigmoid değil?** Klasik perceptron kuralı kesin 0/1 çıkışla çalışır. Sigmoid gradyanla (türevle) eğitimde gerekir; basamağın türevi 0 olduğu için çok katmanlı ağlarda basamak kullanılamaz.
+
+**Epoch ne demek?** 4 örneğin hepsinden bir kez geçmektir.
+
 ## Sonuçlar neden böyle?
 
 **Model gerçekten öğrendi mi?** Son ağırlıkları yerine koyunca görülür:

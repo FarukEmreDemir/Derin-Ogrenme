@@ -11,7 +11,26 @@
 | 1 Katman artışı | [64, 32, 16] | 0 | 0.8837 | 0.8785 | 0.9338 |
 | **2 Dropout** | [64, 32, 16] | 0.5 | **0.8909** | **0.8836** | **0.3928** |
 
+**Tablo ne anlatıyor?** Doğruluklar birbirine yakındır, asıl fark Test Loss sütunundadır: katman eklenince kayıp büyür, Dropout eklenince temel modelin de altına iner.
+
+| Terim | Anlamı |
+|---|---|
+| Val Acc | Eğitimde kullanılmayan doğrulama yorumlarındaki doğruluk |
+| Test Acc | Hiç görülmemiş test yorumlarındaki doğruluk |
+| Test Loss | Hatanın büyüklüğü; emin olup yanılmayı ağır cezalandırır, düşük olan iyidir |
+| TF-IDF | Yorumda sık, diğer yorumlarda seyrek geçen kelimeye yüksek puan verir |
+
 ![Doğrulama eğrileri](imdb_2param_seed30.png)
+
+**Grafik ne anlatıyor?** Solda doğruluk (yüksek iyi), sağda kayıp (düşük iyi). Yeşil çizgi Dropout'lu modeldir: ilk epoch'ta en kötüdür, sonra ikisinde de öne geçer. Turuncu çizginin sağda dik yükselmesi ezberlemedir. Grafikte epoch'lar 0'dan başlar, yani "4" beşinci epoch'tur.
+
+## Neden bu fonksiyonlar?
+
+| Yer | Seçilen | Neden? |
+|---|---|---|
+| Kayıp | Binary crossentropy | İki sınıf var ve model olasılık üretiyor |
+| Optimizer | Adam (lr = 0.001) | Her ağırlığın adımını kendisi ayarlar; TF-IDF gibi çoğu 0 olan girişlerde iyi çalışır |
+| Dropout oranı | 0.5 | Yaygın ve güçlü bir değerdir. Başka oran denenmedi, yani "en iyi oran 0.5" denemez |
 
 ## Sonuçlar neden böyle?
 
