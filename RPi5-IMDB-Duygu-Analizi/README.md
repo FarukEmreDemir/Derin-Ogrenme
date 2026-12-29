@@ -1,4 +1,4 @@
-# IMDB Sınıflandırma Defteri ve Dropout
+# RPi5: IMDB Duygu Analizi ve Dropout
 
 [IMDB_gelistirilmis.ipynb](IMDB_gelistirilmis.ipynb): Keras'ın hazır IMDB verisiyle (25.000 eğitim, 25.000 test) yorum sınıflandırma. Son hücrede aşırı öğrenmeye karşı Dropout(0.5) eklendi.
 

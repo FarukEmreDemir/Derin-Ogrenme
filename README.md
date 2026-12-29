@@ -12,4 +12,4 @@ Her klasörün README dosyasında sonuç tablosu ve **"sonuçlar neden böyle?"*
 | [Diyabet](Diyabet) | 100.000 kayıtla diyabet tahmini, temel modelde 5 farklı değişiklik | F1 = 0.80, AUC = 0.98; en kritik adım ölçekleme |
 | [IMDb](IMDb) | Film yorumlarında duygu analizi: katman sayısı ve Dropout etkisi | Dropout ile test doğruluğu %88.4 |
 | [Karaciger](Karaciger) | Karaciğer hastalığı teşhisinde makine öğrenmesi ile sinir ağının karşılaştırılması | YSA dengeli doğruluk 0.71 |
-| [Raspberry-Pi](Raspberry-Pi) | IMDB yorumlarını sınıflandıran Keras defteri, aşırı öğrenmeye karşı Dropout | Ezberleme 4. epoch yerine 6. epoch'ta başlıyor |
+| [RPi5-IMDB-Duygu-Analizi](RPi5-IMDB-Duygu-Analizi) | IMDB yorumlarını sınıflandıran Keras defteri, aşırı öğrenmeye karşı Dropout | Ezberleme 4. epoch yerine 6. epoch'ta başlıyor |
