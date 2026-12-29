@@ -76,8 +76,6 @@ Kayıp düşer, doğruluk artar ve son epoch'larda ikisi de yataylaşır. **Ezbe
 
 **Gizli katmanlarda neden sigmoid değil?** Sigmoid'in türevi en fazla 0.25'tir; katmanlar geçildikçe çarpılıp küçülür ve ilk katmanlar yavaş öğrenir (*kaybolan gradyan*).
 
-**[Meta-Parametre](../Meta-Parametre) ödevinde Tanh en iyiydi, burada neden ReLU?** Orada 2 nöronla S şeklinde, yumuşak bir eğri öğreniliyordu ve Tanh'ın şekli buna uyuyordu. Burada çok nöronlu bir sınıflandırma ağı var, ReLU yaygın ilk seçimdir. Tanh burada denenmedi, yani "ReLU daha iyi" sonucu bu ödevden çıkmaz.
-
 ### 1. `drop_first=False` neden sonucu değiştirmedi?
 Silinen sütun zaten diğerlerinden hesaplanabilir, yani yeni bilgi eklenmez. Bu fazlalık doğrusal regresyonda katsayıları belirsizleştirir, sinir ağında ise sorun çıkarmaz.
 
