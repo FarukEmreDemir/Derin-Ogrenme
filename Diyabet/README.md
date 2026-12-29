@@ -63,6 +63,21 @@ Kayıp düşer, doğruluk artar ve son epoch'larda ikisi de yataylaşır. **Ezbe
 
 **Hangi hata daha önemli?** Hastaya "sağlıklı" demek (FN), sağlıklıya ek test istemekten (FP) daha tehlikelidir. Recall'u artırmak için karar eşiği 0.5'in altına çekilebilir veya hasta sınıfına daha büyük ağırlık (`class_weight`) verilebilir; karşılığında precision düşer.
 
+### Neden bu fonksiyonlar?
+
+| Yer | Seçilen | Neden? | Bu ödevde denendi mi? |
+|---|---|---|---|
+| Gizli katmanlar | ReLU | Hesabı kolaydır; pozitif tarafta türevi 1 olduğu için gradyan katmanlar boyunca küçülmez | Hayır, temel modelden geldi |
+| Çıkış | Sigmoid | Sonucu 0–1 arasına sıkıştırır, diyabet olasılığı olarak okunur; iki sınıf için tek nöron yeter | Evet, softmax ile (4a, 4b) |
+| Kayıp | Binary crossentropy | Emin olup yanılan tahmini ağır cezalandırır, sigmoid ile gradyanı güçlü kalır | Evet, MSE ile (5) |
+| Optimizer | Adam | Her ağırlığın adımını kendisi ayarlar, varsayılan ayarla iyi çalışır | Hayır, temel modelden geldi |
+
+**En iyi çıkış fonksiyonu sigmoid mi?** Sigmoid ile 2 nöronlu softmax eşittir (F1 0.7956 ve 0.7938). Sigmoid daha sade olduğu için tercih edilir. Üç veya daha çok sınıf olsaydı softmax gerekirdi.
+
+**Gizli katmanlarda neden sigmoid değil?** Sigmoid'in türevi en fazla 0.25'tir; katmanlar geçildikçe çarpılıp küçülür ve ilk katmanlar yavaş öğrenir (*kaybolan gradyan*).
+
+**[Meta-Parametre](../Meta-Parametre) ödevinde Tanh en iyiydi, burada neden ReLU?** Orada 2 nöronla S şeklinde, yumuşak bir eğri öğreniliyordu ve Tanh'ın şekli buna uyuyordu. Burada çok nöronlu bir sınıflandırma ağı var, ReLU yaygın ilk seçimdir. Tanh burada denenmedi, yani "ReLU daha iyi" sonucu bu ödevden çıkmaz.
+
 ### 1. `drop_first=False` neden sonucu değiştirmedi?
 Silinen sütun zaten diğerlerinden hesaplanabilir, yani yeni bilgi eklenmez. Bu fazlalık doğrusal regresyonda katsayıları belirsizleştirir, sinir ağında ise sorun çıkarmaz.
 
